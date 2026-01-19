@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;800&display=swap');
-
+/* Main option */
 
 * {
     margin: 0;
@@ -10,22 +10,67 @@
     font-family: 'Montserrat', sans-serif;
     background: #000000;
     color: #ffffff;
+    width: 100%;
 
+}
+body {
+    overflow: hidden;
+    width: 1750px;
+    margin: 0 auto;
 }
 
 .logo {
-    font-size: 24px;
     font-weight: 800;
     color: #ffffff;
     text-transform: uppercase;
 }
+
+
+/* Header option */
 header h1 {
-    font-size: 36px;
+    font-size: 78px;
     font-weight: 800;
     color: #cfada7;
     text-transform: uppercase;
-    margin-top: 60px;
+    margin-top: 360px;
+    margin-bottom: 14px;
     text-align: center;
 }
 
+header h2 {
+    font-size: 38px;
+    font-weight: 500;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 25px;
+}
 
+header ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+header ul li {
+    display: inline-block;
+    text-align: center;
+    border: 0.5px solid #615b5b;
+    padding: 10px 20px;
+    margin: 0 10px;
+}   
+.red-button {
+    color: #ffffff;
+    font-weight: 500;
+    border-color: #d6d6d6;
+    background-color: #b13838;
+
+
+
+}
+.red-button:hover {
+    background: #8a4b4b;
+    color: #fff;
+    transition: 0.5s;
+}
