@@ -15,11 +15,13 @@
     <footer>
         <div class="contacts">
             <h1 class="title">Контакти</h1>
-            <p>Зв'яжіться зі мною для співпраці, букінгу або просто щоб сказати привіт</p>
-            <img src="{% static 'main/images/x.png' %}" alt="X" class="social">
-            <img src="{% static 'main/images/instagram.png' %}" alt="Instagram" class="social">
-            <img src="{% static 'main/images/telegram.png' %}" alt="Telegram" class="social">
-            <img src="{% static 'main/images/email.png' %}" alt="Email" class="social">
+            <p>Зв'яжіться зі мною для співпраці, букінгу або просто <br> щоб сказати привіт</p>
+            <ul class="contact-list">
+                <li class="contact-picture"><img src="{% static 'main/images/x.png' %}" alt="X" class="social"></li>
+                <li class="contact-picture"><img src="{% static 'main/images/instagram.png' %}" alt="Instagram" class="social"></li>
+                <li class="contact-picture"><img src="{% static 'main/images/telegram.png' %}" alt="Telegram" class="social"></li>
+                <li class="contact-picture"><img src="{% static 'main/images/email.png' %}" alt="Email" class="social"></li>
+            </ul>
         </div>
     </footer>
 </body>
