@@ -1,0 +1,53 @@
+{% extends "main/layout.html" %}
+
+{% block body %}
+<header>
+    <h1 class="logo">IHATESPEECH</h1>
+    <h2>Музика, яка говорить про тебе</h2>
+    <nav>
+        <ul class="navigation">
+            <li class="red-button"><a href="#" class="">Музика</a></li>
+            <li class="grey-button"><a href="#" class="">Про нас</a></li>
+            <li class="grey-button"><a href="#" class="">Тур</a></li>
+            <li class="grey-button"><a href="#" class="">Контакти</a></li>
+        </ul>
+    </nav>
+</header>
+<div class="hero">
+    <section class="hero-content">
+        <section class="about-me">
+            <div class="about-me">
+                <h1 class="title">Про мене</h1>
+                <p>Я — незалежний артист, продюсер та музикант з України. Моя музика поєднує електронні звуки з живими інструментами, створюючи унікальну атмосферу, яка переносить слухачів у інший світ.
+
+За останні роки я виступав на найбільших фестивалях Європи, випустив три студійних альбоми та співпрацював з провідними артистами сучасної музичної сцени. Моя мета — створювати музику, яка залишається з вами назавжди.
+
+Кожен трек — це історія, кожен концерт — це подорож. Приєднуйтесь до мене у цьому музичному шляху.</p>
+            </div>
+        </section>
+
+        <section class="gallery">
+            <div class="gallery">
+                <h1 class="title"></h1>
+            </div>
+        </section>
+
+        <section class="music-events">
+            <div class="music">
+                <h1 class="title">Музика</h1>
+                <h2>Новий трек Панельний Будинок</h2>
+                <p>Мій найновіший альбом об'єднує електронну музику з живими інструментами, створюючи унікальне звучання. Доступний на всіх платформах.</p>
+                {% autoescape off %}
+                <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/7BLhByqFnQtw00B5UwSvU8?utm_source=generator&theme=0" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                {% endautoescape %}
+            </div>
+        </section>
+
+        <section class="events-section">
+            <div class="events">
+                <h1 class="title">Події</h1>
+            </div>
+        </section>
+    </section>
+</div>
+{% endblock %}

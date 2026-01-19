@@ -1,0 +1,26 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ua">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ihatespeech</title>
+    <link rel="stylesheet" href="{% static 'main/css/main.css' %}">
+</head>
+<body>
+    {% block body %}
+    {% endblock %}
+
+    <footer>
+        <div class="contacts">
+            <h1 class="title">Контакти</h1>
+            <p>Зв'яжіться зі мною для співпраці, букінгу або просто щоб сказати привіт</p>
+            <img src="{% static 'main/images/x.png' %}" alt="X" class="social">
+            <img src="{% static 'main/images/instagram.png' %}" alt="Instagram" class="social">
+            <img src="{% static 'main/images/telegram.png' %}" alt="Telegram" class="social">
+            <img src="{% static 'main/images/email.png' %}" alt="Email" class="social">
+        </div>
+    </footer>
+</body>
+</html>
