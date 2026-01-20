@@ -7,22 +7,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ihatespeech</title>
     <link rel="stylesheet" href="{% static 'main/css/main.css' %}">
+     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 </head>
 <body>
     {% block body %}
     {% endblock %}
 
-    <footer>
+    <footer id="contacts" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
         <div class="contacts">
             <h1 class="title">Контакти</h1>
             <p>Зв'яжіться зі мною для співпраці, букінгу або просто <br> щоб сказати привіт</p>
             <ul class="contact-list">
-                <li class="contact-picture"><img src="{% static 'main/images/x.png' %}" alt="X" class="social"></li>
                 <li class="contact-picture"><img src="{% static 'main/images/instagram.png' %}" alt="Instagram" class="social"></li>
                 <li class="contact-picture"><img src="{% static 'main/images/telegram.png' %}" alt="Telegram" class="social"></li>
                 <li class="contact-picture"><img src="{% static 'main/images/email.png' %}" alt="Email" class="social"></li>
             </ul>
+            <hr>
+            <p>&copy; 2026 IHATESPEECH. Всі права захищені.</p>
+
         </div>
     </footer>
+    <script src="{% static 'main/js/main.js' %}"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init();
+    </script>
 </body>
 </html>
