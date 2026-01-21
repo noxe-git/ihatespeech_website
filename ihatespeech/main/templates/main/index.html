@@ -2,71 +2,115 @@
 {% load static %}
 
 {% block body %}
-<header data-aos="fade-up" data-aos-duration="1200" data-aos-delay="200">
+<header>
     <h1 class="logo">IHATESPEECH</h1>
     <h2>Музика, яка говорить про тебе</h2>
-    <div class="navbar">
-        <nav>
-            <ul class="navigation">
-                <li><a href="#music" class="red-button ">Музика</a></li>
-                <li><a href="#about" class="grey-button">Про нас</a></li>
-                <li><a href="#gallery" class="grey-button">Галерея</a></li>
-                <li><a href="#contacts" class="grey-button">Контакти</a></li>
-            </ul>
-        </nav>
-    </div>
+    <nav>
+        <ul class="navigation">
+            <li><a href="#music" class="red-button">Музика</a></li>
+            <li><a href="#about" class="grey-button">Про нас</a></li>
+            <li><a href="#events" class="grey-button">Події</a></li>
+            <li><a href="#gallery" class="grey-button">Галерея</a></li>
+            <li><a href="#contacts" class="grey-button">Контакти</a></li>
+        </ul>
+    </nav>
 </header>
+
 <div class="hero">
     <section class="hero-content">
-        <section class="about-me" id="about" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="200">
-            <video id="bg-video" autoplay muted loop playsinline>
-                <source src="{% static 'main/video/0120.mp4' %}" type="video/mp4">
-            </video>
+        <!-- ПРО МЕНЕ -->
+        <section class="about-me" id="about">
             <h1 class="title">Про мене</h1>
-                <p>Я — незалежний артист, продюсер та музикант з України. Моя музика поєднує електронні звуки з живими інструментами, створюючи унікальну атмосферу, яка переносить слухачів у інший світ.</p>
-
-
-<p>    За останні роки я виступав на найбільших фестивалях Європи, випустив три студійних альбоми та співпрацював з провідними артистами сучасної музичної сцени. Моя мета — створювати музику, яка залишається з вами назавжди.</p>
-
-<p>Кожен трек — це історія, кожен концерт — це подорож. Приєднуйтесь до мене у цьому музичному шляху.</p>
-            <img src="{% static 'main/images/ihate.jpg' %}" alt="ihatespeech" class="about-me-image">
+            <p>Я — незалежний артист, продюсер та музикант з України... </p>
+            <img src="{% static 'main/images/ihate.png' %}" alt="ihatespeech" class="about-me-image">
         </section>
 
-
-        <section class="music-events" id="music" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="200">
+        <!-- МУЗИКА (ДИНАМІЧНА) -->
+        <section class="music-events" id="music">
             <h1 class="title">Музика</h1>
-                <h2>Новий трек Панельний Будинок</h2>
-                <p>Мій найновіший альбом об'єднує електронну музику з живими інструментами, створюючи унікальне звучання. Доступний на всіх платформах.</p>
-                {% autoescape off %}
-<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/29Lnd6YkuPQyl4fpY1M8Vz?utm_source=generator&theme=0" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" class="track"></iframe>
-            <h2>Повний альбом на Spotify</h2>
-            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/artist/2sdWfIbu9rLQ0p7MULuhxC?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" class="playlist"></iframe>
-            {% endautoescape %}
+            
+            {% if featured_tracks %}
+                {% for track in featured_tracks %}
+                    <h2>{{ track.title }}</h2>
+                    <p>{{ track.description }}</p>
+                    
+                    {% if track.spotify_embed_url %}
+                        {% autoescape off %}
+                        <iframe 
+                            style="border-radius: 12px" 
+                            src="{{ track.spotify_embed_url }}" 
+                            width="100%" 
+                            height="352" 
+                            frameBorder="0" 
+                            allowfullscreen="" 
+                            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                            loading="lazy">
+                        </iframe>
+                        {% endautoescape %}
+                    {% endif %}
+                {% endfor %}
+            {% else %}
+                <p>Треки скоро з'являться...</p>
+            {% endif %}
         </section>
 
-        <section class="gallery" id="gallery" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="200">
+        <!-- МАЙБУТНІ ПОДІЇ (НОВА СЕКЦІЯ) -->
+        <section class="upcoming-events" id="events">
+            <h1 class="title">Майбутні події</h1>
+            
+            {% if upcoming_events %}
+                <div class="events-grid">
+                    {% for event in upcoming_events %}
+                        <div class="event-card">
+                            {% if event.poster_image %}
+                                <img src="{{ event.poster_image.url }}" alt="{{ event.title }}">
+                            {% endif %}
+                            
+                            <h3>{{ event.title }}</h3>
+                            <p class="event-date">📅 {{ event.event_date|date:"d.m.Y H:i" }}</p>
+                            <p class="event-location">📍 {{ event.city }} - {{ event.venue }}</p>
+                            
+                            {% if event.ticket_price %}
+                                <p class="event-price">💵 {{ event.ticket_price }} грн</p>
+                            {% else %}
+                                <p class="event-price">🎉 Безкоштовно</p>
+                            {% endif %}
+                            
+                            {% if event.ticket_link and not event.is_sold_out %}
+                                <a href="{{ event.ticket_link }}" class="red-button" target="_blank">
+                                    Купити квитки
+                                </a>
+                            {% elif event.is_sold_out %}
+                                <button class="grey-button" disabled>Розпродано</button>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>Події скоро будуть анонсовані...</p>
+            {% endif %}
+        </section>
+
+        <!-- ГАЛЕРЕЯ (ДИНАМІЧНА) -->
+        <section class="gallery" id="gallery">
             <h1 class="title">Галерея</h1>
+            
+            {% if gallery_images %}
                 <ul class="gallery-list">
-                    <li class="gallery-item">
-                            <img src="{% static 'main/images/events/event1.jpeg' %}" alt="Event 1" class="event-image">
-                    </li>
-                    <li>    
-                    <img src="{% static 'main/images/events/event2.jpg' %}" alt="Event 2" class="event-image">
-                    </li>    
-                    <li>
-                    <img src="{% static 'main/images/events/event3.jpeg' %}" alt="Event 3" class="event-image">
-                    </li>
-                    <li>
-                            <img src="{% static 'main/images/events/event4.jpg' %}" alt="Event 4" class="event-image">
-                    </li>
-                        <li>
-                            <img src="{% static 'main/images/events/event5.jpg' %}" alt="Event 5" class="event-image">
-                        
+                    {% for photo in gallery_images %}
+                        <li class="gallery-item">
+                            <img 
+                                src="{{ photo.image.url }}" 
+                                alt="{{ photo.caption }}" 
+                                class="event-image"
+                                data-caption="{{ photo.caption }}"
+                            >
                         </li>
-                    <li>
-                        <img src="{% static 'main/images/events/event6.jpg' %}" alt="Event 6" class="event-image">
-                    </li>
+                    {% endfor %}
                 </ul>
+            {% else %}
+                <p>Фото скоро з'являться...</p>
+            {% endif %}
         </section>
     </section>
 </div>
