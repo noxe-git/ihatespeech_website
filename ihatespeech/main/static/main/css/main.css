@@ -153,18 +153,31 @@ section.about-me p {
 }
 
 section.about-me img {
-    width: 65%;
+    width: 55%;
     height: auto;
     position: relative;
-    top: -590px;
-    right: -860px;
+    top: -620px;
+    z-index: 1;
+    right: -820px;
     overflow: hidden;
     transition: all 500ms ease;
+    border-radius: 32px;
 }
 section.about-me img:hover {
     box-shadow: 0 0 20px #ffffff;
     transform: scale(1.02);
     z-index: 2;
+}
+
+#bg-video {
+  position: absolute;
+  top: -220px;
+  left: 0;
+  width: 100%;
+  height: 75%;
+  object-fit: cover;
+  z-index: -1;
+  opacity: 0.3;
 }
 
 
