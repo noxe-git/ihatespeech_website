@@ -19,6 +19,7 @@ class Track(models.Model):
     
     spotify_embed_url = models.URLField(
         verbose_name='Spotify Embed URL',
+        max_length=500,
         help_text='Вставте URL для вбудовування Spotify (отримується через "Поділитися" → "Вбудувати трек")',
         blank=True
     )

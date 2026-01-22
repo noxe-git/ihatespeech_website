@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block body %}
-<header>
+<header data-aos="fade-up" data-aos-duration="1400" data-aos-delay="200" data-aos-easing="linear" data-aos-offset="150">
     <h1 class="logo">IHATESPEECH</h1>
     <h2>Музика, яка говорить про тебе</h2>
     <nav>
@@ -19,16 +19,17 @@
 <div class="hero">
     <section class="hero-content">
         <!-- ПРО МЕНЕ -->
-        <section class="about-me" id="about">
+        <section class="about-me" id="about" data-aos="fade-up" data-aos-duration="1400" data-aos-delay="200" data-aos-easing="linear" data-aos-offset="150">
             <h1 class="title">Про мене</h1>
             <p>Я — незалежний артист, продюсер та музикант з України... </p>
             <img src="{% static 'main/images/ihate.png' %}" alt="ihatespeech" class="about-me-image">
         </section>
 
         <!-- МУЗИКА (ДИНАМІЧНА) -->
-        <section class="music-events" id="music">
+        <section class="music-events" id="music" data-aos="fade-up" data-aos-duration="1400" data-aos-delay="200" data-aos-easing="linear" data-aos-offset="150">
             <h1 class="title">Музика</h1>
-            
+            <iframe class="playlist" data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/artist/2sdWfIbu9rLQ0p7MULuhxC?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
             {% if featured_tracks %}
                 {% for track in featured_tracks %}
                     <h2>{{ track.title }}</h2>
@@ -55,7 +56,7 @@
         </section>
 
         <!-- МАЙБУТНІ ПОДІЇ (НОВА СЕКЦІЯ) -->
-        <section class="upcoming-events" id="events">
+        <section class="upcoming-events" id="events" data-aos="fade-up" data-aos-duration="1400" data-aos-delay="200" data-aos-easing="linear" data-aos-offset="150">
             <h1 class="title">Майбутні події</h1>
             
             {% if upcoming_events %}
@@ -92,7 +93,7 @@
         </section>
 
         <!-- ГАЛЕРЕЯ (ДИНАМІЧНА) -->
-        <section class="gallery" id="gallery">
+        <section class="gallery" id="gallery" data-aos="fade-up" data-aos-duration="1400" data-aos-delay="200" data-aos-easing="linear" data-aos-offset="150">
             <h1 class="title">Галерея</h1>
             
             {% if gallery_images %}
