@@ -1,5 +1,6 @@
 {% extends "main/layout.html" %}
 {% load static %}
+{% load custom_filters %}
 
 {% block body %}
 <header data-aos="fade-up" data-aos-duration="1400" data-aos-delay="200" data-aos-easing="linear" data-aos-offset="150">
@@ -22,6 +23,9 @@
         <section class="about-me" id="about" data-aos="fade-up" data-aos-duration="1400" data-aos-delay="200" data-aos-easing="linear" data-aos-offset="150">
             <h1 class="title">Про мене</h1>
             <p>Я — незалежний артист, продюсер та музикант з України... </p>
+            <p>    За останні роки я виступав на найбільших фестивалях Європи, випустив три студійних альбоми та співпрацював з провідними артистами сучасної музичної сцени. Моя мета — створювати музику, яка залишається з вами назавжди.</p>
+
+<p>Кожен трек — це історія, кожен концерт — це подорож. Приєднуйтесь до мене у цьому музичному шляху.</p>
             <img src="{% static 'main/images/ihate.png' %}" alt="ihatespeech" class="about-me-image">
         </section>
 
@@ -37,17 +41,7 @@
                     
                     {% if track.spotify_embed_url %}
                         {% autoescape off %}
-                        <iframe 
-                            style="border-radius: 12px" 
-                            src="{{ track.spotify_embed_url }}" 
-                            width="100%" 
-                            height="352" 
-                            frameBorder="0" 
-                            allowfullscreen="" 
-                            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                            loading="lazy">
-                        </iframe>
-                        {% endautoescape %}
+    {{ track.embed_html|add_class_to_iframe:"track spotify-player"|safe }}                        {% endautoescape %}
                     {% endif %}
                 {% endfor %}
             {% else %}

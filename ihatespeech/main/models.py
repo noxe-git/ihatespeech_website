@@ -17,7 +17,7 @@ class Track(models.Model):
         help_text='Короткий опис треку',
     )
     
-    spotify_embed_url = models.URLField(
+    spotify_embed_url = models.TextField(
         verbose_name='Spotify Embed URL',
         max_length=500,
         help_text='Вставте URL для вбудовування Spotify (отримується через "Поділитися" → "Вбудувати трек")',
@@ -62,6 +62,19 @@ class Track(models.Model):
     def get_absolute_url(self):
         """URL для детальної сторінки треку"""
         return reverse('track-detail', kwargs={'pk': self. pk})
+    
+    @property
+    def embed_html(self):
+        """Генерує HTML iframe для вбудовування Spotify треку"""
+        if not self.spotify_embed_url:
+            return ''
+        
+        # Якщо це вже повна HTML (містить <iframe), повертаємо як є
+        if '<iframe' in self.spotify_embed_url:
+            return self.spotify_embed_url
+        
+        # Якщо це просто URL, конвертуємо в iframe HTML
+        return f'<iframe style="border-radius:12px" src="{self.spotify_embed_url}" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>'
 
 
 # ================================

@@ -190,7 +190,7 @@ section.about-me img {
     width: 50%;
     height: auto;
     position: relative;
-    top: -700px;
+    top: -500px;
     z-index: 1;
     right: -800px;
     overflow: hidden;
@@ -240,13 +240,7 @@ section.about-me img:hover {
 }
 
 .music-events .track {
-    width: 70%;
-    max-width: 900px;
-    position: relative;
-    overflow: hidden;
-    margin: 0 auto 40px;
-    top: -250px;
-    left: 810px;
+
     transition: all 500ms ease;
 }
 .music-events .track:hover {    
