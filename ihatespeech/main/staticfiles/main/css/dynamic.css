@@ -1,0 +1,58 @@
+.upcoming-events {
+    padding: 100px 50px;
+}
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.event-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(177, 56, 56, 0.3);
+    border-color: #b13838;
+}
+
+.event-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom:  15px;
+}
+
+.event-card h3 {
+    font-size: 24px;
+    margin-bottom:  10px;
+}
+
+.event-card p {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.event-price {
+    font-weight: bold;
+    color: #cfada7;
+    font-size: 18px ! important;
+}
+
+.event-card .red-button,
+.event-card .grey-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 16px;
+}
