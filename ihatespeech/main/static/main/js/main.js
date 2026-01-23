@@ -67,3 +67,56 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 
+document.addEventListener('DOMContentLoaded', function() {
+    const galleryImages = document.querySelectorAll('. gallery-item img');
+    
+    // Lazy loading animation
+    const observer = new IntersectionObserver((entries) => {
+        entries. forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('loaded');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    
+    galleryImages. forEach(img => {
+        observer.observe(img);
+    });
+    
+    // Lightbox для перегляду фото
+    galleryImages.forEach(img => {
+        img.addEventListener('click', function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = `
+                <div class="lightbox-content">
+                    <img src="${this.src}" alt="${this.alt}">
+                    <span class="close">&times;</span>
+                    <p class="caption">${this.dataset.caption}</p>
+                </div>
+            `;
+            document.body.appendChild(lightbox);
+            
+            lightbox.addEventListener('click', () => lightbox.remove());
+        });
+    });
+});
+
+// Scroll progress indicator
+document.addEventListener('DOMContentLoaded', function() {
+  const progressBar = document.querySelector('.scroll-progress');
+  if (!progressBar) return;
+
+  const updateProgress = () => {
+    const scrollTop = window.scrollY;
+    const scrollable = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const progress = scrollable > 0 ? (scrollTop / scrollable) * 100 : 0;
+    progressBar.style.width = `${progress}%`;
+  };
+
+  updateProgress();
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress);
+});
+
