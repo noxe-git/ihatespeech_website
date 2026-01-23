@@ -61,7 +61,7 @@ class Track(models.Model):
     
     def get_absolute_url(self):
         """URL для детальної сторінки треку"""
-        return reverse('track-detail', kwargs={'pk': self. pk})
+        return reverse('track-detail', kwargs={'pk': self.pk})
     
     @property
     def embed_html(self):
@@ -82,7 +82,7 @@ class Track(models.Model):
 # ================================
 class Event(models.Model):
     """Майбутні концерти та виступи"""
-    
+
     CITY_CHOICES = [
         ('kyiv', 'Київ'),
         ('lviv', 'Львів'),
@@ -91,40 +91,40 @@ class Event(models.Model):
         ('dnipro', 'Дніпро'),
         ('other', 'Інше місто'),
     ]
-    
+
     title = models.CharField(
         max_length=300,
         verbose_name='Назва події'
     )
-    
+
     description = models.TextField(
         verbose_name='Опис',
         blank=True
     )
-    
+
     event_date = models.DateTimeField(
         verbose_name='Дата і час події'
     )
-    
+
     city = models.CharField(
         max_length=50,
         choices=CITY_CHOICES,
         default='kyiv',
         verbose_name='Місто'
     )
-    
+
     venue = models.CharField(
         max_length=200,
         verbose_name='Місце проведення',
         help_text='Назва клубу/залу'
     )
-    
+
     address = models.CharField(
         max_length=300,
         verbose_name='Адреса',
         blank=True
     )
-    
+
     ticket_price = models.DecimalField(
         max_digits=8,
         decimal_places=2,
@@ -133,41 +133,41 @@ class Event(models.Model):
         null=True,
         help_text='Залиште пустим якщо безкоштовний вхід'
     )
-    
+
     ticket_link = models.URLField(
         verbose_name='Посилання на квитки',
         blank=True,
         help_text='URL для покупки квитків'
     )
-    
+
     poster_image = models.ImageField(
         upload_to='events/posters/',
         verbose_name='Постер події',
         blank=True,
         null=True
     )
-    
+
     is_sold_out = models.BooleanField(
         default=False,
         verbose_name='Розпродано'
     )
-    
+
     is_past = models.BooleanField(
         default=False,
         verbose_name='Подія минула',
         help_text='Автоматично встановлюється після дати події'
     )
-    
+
     created_at = models.DateTimeField(auto_now_add=True)
-    
+
     class Meta:
         verbose_name = 'Подія'
         verbose_name_plural = 'Події'
-        ordering = ['event_date']  # Найближчі першими
-    
+        ordering = ['event_date']
+
     def __str__(self):
-        return f"{self.title} - {self.event_date. strftime('%d. %m.%Y')}"
-    
+        return f"{self.title} - {self.event_date.strftime('%d.%m.%Y')}"
+
     def save(self, *args, **kwargs):
         """Автоматично позначати минулі події"""
         if self.event_date < timezone.now():
@@ -180,7 +180,7 @@ class Event(models.Model):
 # ================================
 class GalleryImage(models.Model):
     """Фотографії з концертів та фотосесій"""
-    
+
     CATEGORY_CHOICES = [
         ('concert', 'Концерт'),
         ('studio', 'Студія'),
@@ -188,26 +188,26 @@ class GalleryImage(models.Model):
         ('backstage', 'Backstage'),
         ('other', 'Інше'),
     ]
-    
+
     image = models.ImageField(
-        upload_to='gallery/%Y/%m/',  # gallery/2024/01/photo.jpg
+        upload_to='gallery/%Y/%m/',
         verbose_name='Зображення'
     )
-    
+
     caption = models.CharField(
         max_length=200,
         verbose_name='Підпис',
         blank=True,
         help_text='Короткий опис фото'
     )
-    
+
     category = models.CharField(
         max_length=20,
         choices=CATEGORY_CHOICES,
         default='concert',
         verbose_name='Категорія'
     )
-    
+
     event = models.ForeignKey(
         Event,
         on_delete=models.SET_NULL,
@@ -216,25 +216,25 @@ class GalleryImage(models.Model):
         related_name='photos',
         verbose_name='Пов\'язана подія'
     )
-    
+
     order = models.IntegerField(
         default=0,
         verbose_name='Порядок показу',
         help_text='Менше число = вище в списку'
     )
-    
+
     is_visible = models.BooleanField(
         default=True,
         verbose_name='Показувати на сайті'
     )
-    
+
     uploaded_at = models.DateTimeField(auto_now_add=True)
-    
-    class Meta: 
+
+    class Meta:
         verbose_name = 'Фото галереї'
         verbose_name_plural = 'Фото галереї'
         ordering = ['order', '-uploaded_at']
-    
+
     def __str__(self):
         return self.caption or f"Фото {self.id}"
 
@@ -298,31 +298,30 @@ class ContactMessage(models.Model):
 # 5. МОДЕЛЬ:  ПІДПИСКА НА NEWSLETTER
 # ================================
 class NewsletterSubscriber(models.Model):
-    """Email-підписники для розсилки новин"""
-    
+    """Підписники розсилки"""
+
     email = models.EmailField(
         unique=True,
         verbose_name='Email'
     )
-    
+
     subscribed_at = models.DateTimeField(
         auto_now_add=True,
         verbose_name='Дата підписки'
     )
-    
+
     is_active = models.BooleanField(
         default=True,
         verbose_name='Активна підписка'
     )
-    
+
     class Meta:
         verbose_name = 'Підписник'
         verbose_name_plural = 'Підписники'
         ordering = ['-subscribed_at']
-    
+
     def __str__(self):
         return self.email
-
 
 # ================================
 # 6. МОДЕЛЬ:  МЕРЧ (ТОВАРИ)

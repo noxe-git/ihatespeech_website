@@ -150,7 +150,7 @@ header ul li a {
 /*About me section */
 
 section.about-me {
-    z-index: 1;
+   z-index: 1;
     padding: 100px 50px;
     display: flex;
     flex-direction: column;
@@ -206,19 +206,30 @@ section.about-me img:hover {
     filter: brightness(1.1);
 }
 
-#bg-video {
+.bg-video {
   position: absolute;
-  top: -220px;
   left: 0;
+    top: -100px;
   width: 100%;
   height: 80%;
-  object-fit: cover;
   z-index: -1;
   opacity: 0.3;
 }
 
 
 /* Music section */
+section.music-events {
+    z-index: 2;
+    padding: 100px 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.3) 0%, rgba(60, 21, 7, 0.3)50%, rgba(82, 21, 10, 0.596) 100%);
+    border-radius: 20px;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 220px;
+}
 
 .music-events h1 {
     text-align: left;
@@ -355,16 +366,17 @@ footer .contact-list {
     justify-content: center;
     align-items: center;
     gap: 30px;
+    margin-bottom: 20px;
 }
 
-footer .contact-picture img {
+footer .contact-picture svg {
     width: 50px;
     height: 50px;
     object-fit: contain;
     transition: all 300ms ease;
 }
 
-footer .contact-picture img:hover {
+footer .contact-picture svg:hover {
     transform: scale(1.2);
 }
 
@@ -380,6 +392,4 @@ footer p:last-of-type {
     text-align: center;
     margin-top: 10px;
 }
-
-/* Responsive Design */
 

@@ -24,9 +24,12 @@
             <h1 class="title">Про мене</h1>
             <p>Я — незалежний артист, продюсер та музикант з України... </p>
             <p>    За останні роки я виступав на найбільших фестивалях Європи, випустив три студійних альбоми та співпрацював з провідними артистами сучасної музичної сцени. Моя мета — створювати музику, яка залишається з вами назавжди.</p>
-
+          
 <p>Кожен трек — це історія, кожен концерт — це подорож. Приєднуйтесь до мене у цьому музичному шляху.</p>
             <img src="{% static 'main/images/ihate.png' %}" alt="ihatespeech" class="about-me-image">
+          <video  src="{% static 'main/video/0120.mp4' %}" class="bg-video" autoplay muted loop>   
+            </video>
+        
         </section>
 
         <!-- МУЗИКА (ДИНАМІЧНА) -->
@@ -49,42 +52,7 @@
             {% endif %}
         </section>
 
-        <!-- МАЙБУТНІ ПОДІЇ (НОВА СЕКЦІЯ) -->
-        <section class="upcoming-events" id="events" data-aos="fade-up" data-aos-duration="1400" data-aos-delay="200" data-aos-easing="linear" data-aos-offset="150">
-            <h1 class="title">Майбутні події</h1>
-            
-            {% if upcoming_events %}
-                <div class="events-grid">
-                    {% for event in upcoming_events %}
-                        <div class="event-card">
-                            {% if event.poster_image %}
-                                <img src="{{ event.poster_image.url }}" alt="{{ event.title }}">
-                            {% endif %}
-                            
-                            <h3>{{ event.title }}</h3>
-                            <p class="event-date">📅 {{ event.event_date|date:"d.m.Y H:i" }}</p>
-                            <p class="event-location">📍 {{ event.city }} - {{ event.venue }}</p>
-                            
-                            {% if event.ticket_price %}
-                                <p class="event-price">💵 {{ event.ticket_price }} грн</p>
-                            {% else %}
-                                <p class="event-price">🎉 Безкоштовно</p>
-                            {% endif %}
-                            
-                            {% if event.ticket_link and not event.is_sold_out %}
-                                <a href="{{ event.ticket_link }}" class="red-button" target="_blank">
-                                    Купити квитки
-                                </a>
-                            {% elif event.is_sold_out %}
-                                <button class="grey-button" disabled>Розпродано</button>
-                            {% endif %}
-                        </div>
-                    {% endfor %}
-                </div>
-            {% else %}
-                <p>Події скоро будуть анонсовані...</p>
-            {% endif %}
-        </section>
+
 
         <!-- ГАЛЕРЕЯ (ДИНАМІЧНА) -->
         <section class="gallery" id="gallery" data-aos="fade-up" data-aos-duration="1400" data-aos-delay="200" data-aos-easing="linear" data-aos-offset="150">
